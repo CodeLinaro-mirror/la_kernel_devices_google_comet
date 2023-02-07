@@ -3,6 +3,16 @@
 comet_overlays := \
 	zuma-comet-dev1.dtbo
 
+# DPM overlays
+comet_overlays += \
+	../google-dts-base/zuma-dpm-eng.dtbo \
+	../google-dts-base/zuma-dpm-userdebug.dtbo \
+	../google-dts-base/zuma-dpm-user.dtbo
+
+DTC_FLAGS_zuma-dpm-eng += -a 4096
+DTC_FLAGS_zuma-dpm-user += -a 4096
+DTC_FLAGS_zuma-dpm-userdebug += -a 4096
+
 comet_dtbs := \
 	../google-dts-base/zuma-a0-foplp.dtb \
 	../google-dts-base/zuma-a0-ipop.dtb \
