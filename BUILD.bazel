@@ -464,12 +464,3 @@ copy_to_dist_dir(
     flat = True,
     log = "info",
 )
-
-kernel_abi_dist(
-    name = "zuma_comet_abi_dist",
-    data = _zuma_comet_dist_targets,
-    dist_dir = "out/comet/dist",
-    flat = True,
-    kernel_abi = ":zuma_comet_abi",
-    log = "info",
-)
