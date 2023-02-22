@@ -6,6 +6,7 @@
  */
 
 #include "../google-dts-base/zuma-board.dtsi"
+#include "../google-dts-base/zuma-board-gps.dtsi"
 
 #include "zuma-comet-camera-pmic.dtsi"
 #include "zuma-comet-usb.dtsi"
