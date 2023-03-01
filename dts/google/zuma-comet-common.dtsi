@@ -15,3 +15,5 @@
 #include "zuma-comet-thermal.dtsi"
 #include "zuma-comet-bluetooth.dtsi"
 #include "zuma-comet-pmic.dtsi"
+#include "zuma-comet-uwb.dtsi"
+
