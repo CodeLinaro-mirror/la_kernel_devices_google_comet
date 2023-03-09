@@ -14,7 +14,7 @@ kernel_module(
     ],
     outs = [
         # keep sorted
-        "panel-google-ak3a.ko",
+        "panel-google-ct3a.ko",
     ],
     kernel_build = "//private/google-modules/soc/gs:gs_kernel_build",
     visibility = [
