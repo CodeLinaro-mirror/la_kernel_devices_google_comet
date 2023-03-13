@@ -10,6 +10,14 @@
 
 &dsim_modes {
 	dsim-modes {
+		1072x2400 {
+			mode-name = "1072x2400";
+			pmsk = <
+				0x2 0xB3 0x2 0x5CAB /* p m s k */
+				>;
+			hs-clk = <1102>;
+			esc-clk = <20>;
+		};
 		2152x2076 {
 			mode-name = "2152x2076";
 			pmsk = <
@@ -18,6 +26,37 @@
 			hs-clk = <1346>;
 			esc-clk = <20>;
 		};
+	};
+};
+
+&drmdecon1 {
+	status = "okay";
+};
+
+&drmdsim0 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	google_ct3b: panel@0 {
+		compatible = "google,ct3b";
+		label = "google-ct3b";
+		touch = <&spi22touch>;
+		channel = <0>;
+
+		/* reset, power */
+		reset-gpios = <&gpp12 0 GPIO_ACTIVE_HIGH>;
+		vddi-supply = <&s_ldo29_reg>;
+		vddd-supply = <&disp_vddd>;
+		vci-supply = <&s_ldo8_reg>;
+	};
+
+	panel@1 {
+		compatible = "samsung,emul";
+		label = "samsung-emul";
+		channel = <0>;
+
+		/* reset, power */
+		reset-gpios = <&gpp12 0 GPIO_ACTIVE_HIGH>;
 	};
 };
 
