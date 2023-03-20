@@ -3,3 +3,4 @@
 # (platform common modules are from vendor_kernel_boot_modules.zuma)
 #
 
+hall_sensor.ko
