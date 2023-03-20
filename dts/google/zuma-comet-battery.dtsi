@@ -16,7 +16,7 @@
 			google_battery: google,battery {
 				status = "okay";
 				compatible = "google,battery";
-				google,fg-psy-name = "maxfg";
+				google,fg-psy-name = "dualbatt";
 				google,chg-battery-capacity = <4485>;
 
 				/* charge table */
@@ -68,6 +68,27 @@
 				#cooling-cells = <2>;
 			};
 
+			google_dual_batt_gauge: google,dual_batt_gauge {
+				status = "okay";
+				compatible = "google,dual_batt_gauge";
+				google,first-fg-psy-name = "maxfg_base";
+				google,second-fg-psy-name = "maxfg_secondary";
+				google,vfloat-offset-max-idx = <1>;
+				google,cc-balance-ratio = <80>; /* 80% */
+				google,psy-type-unknown;
+				google,chg-base-battery-capacity = <1460>;
+				google,chg-sec-battery-capacity = <3267>;
+
+				google,chg-pack-cc-limits = <
+				         30  30  10  10   0
+					 50  50  30  30  30
+					100 100 100  70  50
+					 80  80  50  50  50
+					 50  50  50   0   0
+					 30   0   0   0   0
+				>;
+			};
+
 			google_bms {
 				nvmem = <&pack_bee>;
 				nvmem-names = "6-00500";
@@ -107,19 +128,54 @@
 	samsung,pin-pud-pdn = <EXYNOS_PIN_PULL_NONE>;
 };
 
+&pinctrl_2 {
+/* [MAX17201 : INTB] > ALRT_GAUGE_M > [XEINT_5] */
+	alrt_gauge_m_irq: alrt-gauge-m-irq {
+		samsung,pins = "gpa5-5"; /* XEINT_5 */
+		samsung,pin-function = <EXYNOS_PIN_FUNC_EINT>;
+		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
+		samsung,pin-drv = <ZUMA_PIN_DRV_X1>;
+	};
+};
+
 &hsi2c_9 {
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "okay";
 
-	pinctrl-names = "default";
-	pinctrl-0 = <&hsi2c9_bus>;
-
 	pack_bee: m24c08@50 {
 		status = "okay";
 		compatible = "at,24c08";
-
 		reg = <0x50>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&hsi2c9_bus>;
+	};
+
+	max1720x_fg: max1720x@36 {
+		status = "okay";
+		compatible = "maxim,max1720x";
+		reg-names = "m5db", "nvram";
+		reg = <0x36 0x0b>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&alrt_gauge_m_irq>;
+		maxim,irq-gpio = <&gpa5 5 GPIO_ACTIVE_LOW>;
+		maxim,irqf-shared;
+
+		maxim,rsense-default = <300>;
+
+		/* no needed for EEPROM */
+		maxim,batt-id-range-pct = <0>;
+		maxim,psy-type-unknown;
+
+		maxim,dual-battery = "maxfg_secondary";
+		maxim,read-batt-sn = <1>;
+
+		maxim,filtercfg-temp = <100>;
+		maxim,filtercfg-temp-hysteresis = <30>;
+		maxim,filtercfg-default = /bits/ 16 <0xeb5>;
+		maxim,filtercfg-adjust = /bits/ 16 <0xea7>;
 	};
 };
 
@@ -194,10 +250,16 @@
 };
 
 &max77759_fg {
-	//maxim,filtercfg-temp = <100>;
-	//maxim,filtercfg-temp-hysteresis = <30>;
-	//maxim,filtercfg-default = /bits/ 16 <0xc613>;
-	//maxim,filtercfg-adjust = /bits/ 16 <0xc617>;
+	/delete-property/ maxim,force-batt-id;
+	maxim,dual-battery = "maxfg_base";
+	maxim,rc-enable;
+	maxim,rc-soc = <20>;
+	maxim,rc-temp = <50>;
+
+	maxim,filtercfg-temp = <100>;
+	maxim,filtercfg-temp-hysteresis = <30>;
+	maxim,filtercfg-default = /bits/ 16 <0xc624>;
+	maxim,filtercfg-adjust = /bits/ 16 <0xc617>;
 
 	maxim,fg-data {
 		#include "zuma-comet-battery-data.dtsi"
