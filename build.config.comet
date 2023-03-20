@@ -68,6 +68,7 @@ private/google-modules/gpu/mali_kbase
 private/google-modules/gxp/zuma
 private/google-modules/lwis
 private/google-modules/nfc
+private/google-modules/sensors/hall_sensor
 private/google-modules/touch/common
 private/google-modules/touch/fts/ftm5
 private/google-modules/touch/goodix
