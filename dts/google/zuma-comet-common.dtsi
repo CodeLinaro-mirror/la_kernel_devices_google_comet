@@ -10,6 +10,7 @@
 #include "zuma-comet-audio.dtsi"
 #include "zuma-comet-camera.dtsi"
 #include "zuma-comet-display.dtsi"
+#include "zuma-comet-hall-sensor.dtsi"
 #include "zuma-comet-haptics.dtsi"
 #include "zuma-comet-touch.dtsi"
 #include "zuma-comet-thermal.dtsi"
