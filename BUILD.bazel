@@ -453,6 +453,7 @@ kernel_images(
     build_system_dlkm = True,
     build_vendor_dlkm = True,
     build_vendor_kernel_boot = True,
+    dedup_dlkm_modules = True,
     dtbo_srcs = [":zuma_comet/" + file for file in _COMET_DTBOS],
     kernel_build = ":zuma_comet",
     kernel_modules_install = ":zuma_comet_modules_install",
