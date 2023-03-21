@@ -7,6 +7,7 @@
 
 #include "zuma-comet-board.dtsi"
 
+#include "zuma-comet-aoc.dtsi"
 #include "zuma-comet-audio.dtsi"
 #include "zuma-comet-camera.dtsi"
 #include "zuma-comet-display.dtsi"
