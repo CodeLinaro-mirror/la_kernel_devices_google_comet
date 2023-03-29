@@ -142,6 +142,7 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "okay";
+	clock-frequency = <400000>;
 
 	pack_bee: m24c08@50 {
 		status = "okay";
