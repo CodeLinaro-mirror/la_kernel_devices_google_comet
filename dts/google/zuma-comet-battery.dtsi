@@ -142,15 +142,15 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "okay";
+
+	pinctrl-names = "default";
+	pinctrl-0 = <&hsi2c9_bus>;
 	clock-frequency = <400000>;
 
 	pack_bee: m24c08@50 {
 		status = "okay";
 		compatible = "at,24c08";
 		reg = <0x50>;
-
-		pinctrl-names = "default";
-		pinctrl-0 = <&hsi2c9_bus>;
 	};
 
 	max1720x_fg: max1720x@36 {
