@@ -9,6 +9,7 @@
 /plugin/;
 
 #include "zuma-comet-common.dtsi"
+#include "zuma-comet-display-dev1.dtsi"
 
 / {
 	board_id = <0x40601>;

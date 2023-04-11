@@ -6,6 +6,33 @@
  *
  */
 
+/* Display: inner display vddi-supply voltage */
+&m_ldo24_reg {
+	regulator-boot-on;
+	regulator-min-microvolt = <1850000>;
+	regulator-max-microvolt = <1850000>;
+	schematic-name = "PP1800_L24M_INNER_DISP_VDDI";
+	subsys-name = "Display";
+};
+
+/* Display: inner display vci-supply voltage */
+&m_ldo14_reg {
+	regulator-boot-on;
+	/delete-property/ regulator-always-on;
+	regulator-min-microvolt = <3000000>;
+	regulator-max-microvolt = <3000000>;
+	schematic-name = "PP3025_L14M_INNER_DISP_VCI";
+	subsys-name = "Display";
+};
+
+/* Display: inner display vddr-supply voltage */
+&disp_vddr_0 {
+	status = "okay";
+	gpio = <&gpp21 5 GPIO_ACTIVE_HIGH>;
+	schematic-name = "PP1050_INNER_DISP_VDDR";
+	subsys-name = "Display";
+};
+
 &m_ldo4_reg {
 	schematic-name = "L4M_TS_AVDD";
 	subsys-name = "TS";
@@ -90,11 +117,6 @@
 
 &m_ldo23_reg {
 	schematic-name = "L23M_SPARE";
-	subsys-name = "Spare";
-};
-
-&m_ldo24_reg {
-	schematic-name = "L24M_SPARE";
 	subsys-name = "Spare";
 };
 

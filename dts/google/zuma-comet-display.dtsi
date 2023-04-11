@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /*
- * Display nodes for slider-related boards.
+ * Display nodes for ripcurrent-related boards.
  *
- * Copyright 2022 Google LLC
+ * Copyright 2023 Google LLC
  *
  */
 
@@ -10,31 +10,34 @@
 
 &dsim_modes {
 	dsim-modes {
-		1080x2400 {
-			mode-name = "1080x2400";
+		2152x2076 {
+			mode-name = "2152x2076";
 			pmsk = <
-				0x2 0xB3 0x2 0x5CAB /* p m s k */
+				0x2 0xDB 0x2 0x1355 /* p m s k */
 				>;
-			hs-clk = <1102>;
+			hs-clk = <1346>;
 			esc-clk = <20>;
 		};
 	};
 };
 
-&drmdsim0 {
+&drmdsim1 {
 	#address-cells = <1>;
 	#size-cells = <0>;
+	status = "okay";
 
-	google_ak3a: panel@0 {
-		compatible = "google,ak3a";
-		label = "google-ak3a";
+	google_ct3a: panel@0 {
+		compatible = "google,ct3a";
+		label = "google-ct3a";
 		touch = <&spitouch>;
 		channel = <0>;
+		/* TODO(b/274394837) fix the orientation problem */
 
 		/* reset, power */
 		reset-gpios = <&gpa6 0 GPIO_ACTIVE_HIGH>;
+		vddi-supply = <&m_ldo24_reg>;
+		vddr-supply = <&disp_vddr_0>;
 		vci-supply = <&m_ldo14_reg>;
-		vddi-supply = <&s_bucka_reg>;
 	};
 
 	panel@1 {
@@ -45,12 +48,4 @@
 		/* reset, power */
 		reset-gpios = <&gpa6 0 GPIO_ACTIVE_HIGH>;
 	};
-};
-
-&drmdsim1 {
-	status = "disabled";
-};
-
-&m_ldo14_reg {
-	/delete-property/ regulator-always-on;
 };
