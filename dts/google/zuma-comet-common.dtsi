@@ -19,4 +19,5 @@
 #include "zuma-comet-bluetooth.dtsi"
 #include "zuma-comet-pmic.dtsi"
 #include "zuma-comet-uwb.dtsi"
+#include "zuma-comet-fingerprint.dtsi"
 
