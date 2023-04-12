@@ -6,3 +6,4 @@
 hall_sensor.ko
 panel-google-ct3a.ko
 panel-google-ct3b.ko
+google_dual_batt_gauge.ko
