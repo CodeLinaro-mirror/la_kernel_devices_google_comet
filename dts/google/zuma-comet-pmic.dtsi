@@ -33,6 +33,32 @@
 	subsys-name = "Display";
 };
 
+/* Display: outer display vddi-supply voltage */
+&s_ldo29_reg {
+	regulator-boot-on;
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1800000>;
+	schematic-name = "PP1800_L29S_OUTER_DISP_VDDI";
+	subsys-name = "Display";
+};
+
+/* Display: outer display vci-supply voltage */
+&s_ldo8_reg {
+	regulator-boot-on;
+	regulator-min-microvolt = <3000000>;
+	regulator-max-microvolt = <3000000>;
+	schematic-name = "PP3000_L8S_OUTER_DISP_VCI";
+	subsys-name = "Display";
+};
+
+/* Display: outer display vddd-supply voltage */
+&disp_vddd {
+	status = "okay";
+	gpio = <&s2mpg14_gpio 3 GPIO_ACTIVE_HIGH>;
+	schematic-name = "PP1150_OUTER_DISP_VDDD";
+	subsys-name = "Display";
+};
+
 &m_ldo4_reg {
 	schematic-name = "L4M_TS_AVDD";
 	subsys-name = "TS";
@@ -130,11 +156,6 @@
 	subsys-name = "Spare";
 };
 
-&s_ldo8_reg {
-	schematic-name = "L8S_SPARE";
-	subsys-name = "Spare";
-};
-
 &s_ldo13_reg {
 	schematic-name = "L13S_SPARE";
 	subsys-name = "Spare";
@@ -172,11 +193,6 @@
 
 &s_ldo28_reg {
 	schematic-name = "L28S_SPARE";
-	subsys-name = "Spare";
-};
-
-&s_ldo29_reg {
-	schematic-name = "L29S_SPARE";
 	subsys-name = "Spare";
 };
 

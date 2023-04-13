@@ -1,3 +1,4 @@
 # SPDX-License-Identifier: GPL-2.0
 
 obj-$(CONFIG_DRM_PANEL_GOOGLE_CT3A)     += panel-google-ct3a.o
+obj-$(CONFIG_DRM_PANEL_GOOGLE_CT3B)     += panel-google-ct3b.o
