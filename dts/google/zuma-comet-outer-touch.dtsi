@@ -70,17 +70,17 @@
 		goodix,panel-max-p = <255>;
 		goodix,panel-height-mm = <146>;
 		goodix,sleep-enable;
-		//	goodix,use-one-binary;
+		goodix,use-one-binary;
 
-		//	goodix,panel_map = <&google_ct3b 0>;
+		goog,panel_map = <&google_ct3b 0>;
 
-		goodix,firmware_names = "goodix_firmware_outer.bin";
+		goog,firmware_names = "goodix_firmware_outer.bin";
 		goodix,firmware-name = "goodix_firmware_outer.bin";
 
-		goodix,config_names = "goodix_cfg_group_outer.bin";
+		goog,config_names = "goodix_cfg_group_outer.bin";
 		goodix,config-name = "goodix_cfg_group_outer.bin";
 
-		goodix,test_limits_names = "goodix_test_limits_outer.csv";
+		goog,test_limits_names = "goodix_test_limits_outer.csv";
 		goodix,test-limits-name = "goodix_test_limits_outer.csv";
 
 		goog,dev-id = <1>;
