@@ -291,28 +291,27 @@
 				transaction-thread-priority = <99>;
 			};
 
-			/* FRONT CAMERA LESHEN */
+			/* INNER-FRONT CAMERA SVAROG */
 			sensor1: sensor@1 {
 				compatible = "google,lwis-i2c-device";
 
 				/* Device node name */
-				node-name = "sensor-leshen";
+				node-name = "sensor-svarog";
 
 				/* I2C */
 				i2c-bus = <&hsi2c_2>;
-				i2c-addr = <0x1A>;
+				i2c-addr = <0x10>;
 
 				/* Registers */
 				reg-addr-bitwidth = <16>;
-				reg-value-bitwidth = <8>;
+				reg-value-bitwidth = <16>;
 
 				/* GPIOs */
 				reset-gpios = <&gpp4 2 GPIO_ACTIVE_HIGH>;
 
 				/* Power supplies */
 				s2mpg15_ldo12-supply = <&s_ldo12_reg>;
-				ldo2-supply = <&slg51002_ldo2>;
-				ldo7-supply = <&slg51002_ldo7>;
+				gpio3-supply = <&slg51002_gpio3>;
 
 				clocks =
 					<&clock CIS_CLK1>,
@@ -332,12 +331,10 @@
 				/* Power up sequence */
 				power-up-seqs =
 					"s2mpg15_ldo12",
-					"ldo2",
-					"ldo7",
+					"gpio3",
 					"reset",
 					"mclk_on";
 				power-up-seq-types =
-					"regulator",
 					"regulator",
 					"regulator",
 					"gpio",
@@ -346,25 +343,21 @@
 					<1000
 					 1000
 					 1000
-					 1000
 					 8000>;
 
 				/* Power down sequence */
 				power-down-seqs =
 					"mclk_off",
 					"reset",
-					"ldo7",
-					"ldo2",
+					"gpio3",
 					"s2mpg15_ldo12";
 				power-down-seq-types =
 					"pinctrl",
 					"gpio",
 					"regulator",
-					"regulator",
 					"regulator";
 				power-down-seq-delays-us =
 					<1000
-					 1000
 					 1000
 					 1000
 					 1000>;
@@ -505,12 +498,12 @@
 					 1000>;
 			};
 
-			/* EEPROM SMAUG for LESHEN */
+			/* EEPROM SMAUG for SVAROG */
 			eeprom1: eeprom@1 {
 				compatible = "google,lwis-i2c-device";
 
 				/* Device node name */
-				node-name = "eeprom-smaug-leshen";
+				node-name = "eeprom-smaug-svarog";
 
 				/* I2C */
 				i2c-bus = <&hsi2c_2>;
