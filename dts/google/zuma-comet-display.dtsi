@@ -70,7 +70,8 @@
 		label = "google-ct3a";
 		touch = <&spitouch>;
 		channel = <0>;
-		/* TODO(b/274394837) fix the orientation problem */
+		/* 0: normal, 1: bottom up, 2: left up, 3: right up */
+		orientation = <2>;
 
 		/* reset, power */
 		reset-gpios = <&gpa6 0 GPIO_ACTIVE_HIGH>;
