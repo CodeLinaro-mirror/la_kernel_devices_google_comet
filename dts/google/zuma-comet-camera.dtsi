@@ -779,12 +779,12 @@
 					1000>;
 			};
 
-			/* EEPROM SMAUG for LESHEN-UW */
+			/* EEPROM SMAUG for IMENTET UW */
 			eeprom2: eeprom@2 {
 				compatible = "google,lwis-i2c-device";
 
 				/* Device node name */
-				node-name = "eeprom-smaug-leshen-uw";
+				node-name = "eeprom-smaug-imentet";
 
 				/* I2C */
 				i2c-bus = <&hsi2c_3>;
