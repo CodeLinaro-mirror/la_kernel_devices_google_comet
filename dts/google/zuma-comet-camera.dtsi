@@ -8,6 +8,7 @@
 
 #include <dt-bindings/clock/zuma.h>
 #include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/lwis/platform/zuma/tof.h>
 #include <dt-bindings/pinctrl/samsung.h>
 
 &slg51002_ldo1 {
@@ -53,6 +54,11 @@
 &s_ldo12_reg {
 	regulator-min-microvolt = <1800000>;
 	regulator-max-microvolt = <1800000>;
+};
+
+&s_ldo26_reg {
+	regulator-min-microvolt = <3300000>;
+	regulator-max-microvolt = <3300000>;
 };
 
 &pinctrl_11 {
@@ -125,6 +131,14 @@
 		samsung,pins = "gpp24-2";
 		samsung,pin-function = <EXYNOS_PIN_FUNC_INPUT>;
 		samsung,pin-pud = <EXYNOS_PIN_PULL_DOWN>;
+	};
+};
+
+&pinctrl_2 {
+	ldaf_irq: ldaf-irq {
+		samsung,pins = "gpa5-4"; /* XEINT_4 */
+		samsung,pin-function = <EXYNOS_PIN_FUNC_EINT>;
+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
 	};
 };
 
@@ -208,6 +222,7 @@
 
 				/* Power supplies */
 				s2mpg15_ldo12-supply = <&s_ldo12_reg>;
+				s2mpg15_ldo26-supply = <&s_ldo26_reg>;
 				gpio2-supply = <&slg51002_gpio2>;
 				ldo1-supply = <&slg51002_ldo1>;
 				ldo8-supply = <&slg51002_ldo8>;
@@ -231,6 +246,7 @@
 
 				/* Power up sequence */
 				power-up-seqs =
+					"s2mpg15_ldo26",
 					"s2mpg15_ldo12",
 					"gpio2",
 					"ldo4",
@@ -240,6 +256,7 @@
 					"reset",
 					"mclk_on";
 				power-up-seq-types =
+				    "regulator",
 					"regulator",
 					"regulator",
 					"regulator",
@@ -249,7 +266,8 @@
 					"gpio",
 					"pinctrl";
 				power-up-seq-delays-us =
-					<1000
+					<0
+					 1000
 					 1000
 					 1000
 					 1000
@@ -267,10 +285,12 @@
 					"ldo1",
 					"ldo4",
 					"gpio2",
-					"s2mpg15_ldo12";
+					"s2mpg15_ldo12",
+					"s2mpg15_ldo26";
 				power-down-seq-types =
 					"pinctrl",
 					"gpio",
+					"regulator",
 					"regulator",
 					"regulator",
 					"regulator",
@@ -285,10 +305,13 @@
 					 1000
 					 1000
 					 1000
+					 0
 					 0>;
 
 				/* Thread priority */
 				transaction-thread-priority = <99>;
+
+				i2c-lock-group-id = <0>;
 			};
 
 			/* INNER-FRONT CAMERA SVAROG */
@@ -496,6 +519,8 @@
 					<1000
 					 1000
 					 1000>;
+
+				i2c-lock-group-id = <0>;
 			};
 
 			/* EEPROM SMAUG for SVAROG */
@@ -618,6 +643,8 @@
 
 				/* Thread priority */
 				periodic-io-thread-priority = <99>;
+
+				i2c-lock-group-id = <0>;
 			};
 
 			/* OIS NESSIE for OKSOKO*/
@@ -670,6 +697,8 @@
 
 				/* Thread priority */
 				periodic-io-thread-priority = <99>;
+
+				i2c-lock-group-id = <0>;
 			};
 
 			flash0: flash@0 {
@@ -696,6 +725,76 @@
 				enable-gpios =
 					<&gpp8 2 GPIO_ACTIVE_HIGH
 					 &gpp24 0 GPIO_ACTIVE_LOW>;
+			};
+
+			tof0: tof@0 {
+				compatible = "google,lwis-i2c-device";
+
+				/* Device node name */
+				node-name = "tof-tarasque";
+
+				/* I2C */
+				i2c-bus = <&hsi2c_1>;
+				i2c-addr = <0x29>;
+
+				/* Registers */
+				reg-addr-bitwidth = <16>;
+				reg-value-bitwidth = <8>;
+
+				/* Power supplies */
+				/* VIO 1.8V */
+				s2mpg15_ldo12-supply = <&s_ldo12_reg>;
+				/* VADD 3.3V */
+				s2mpg15_ldo26-supply = <&s_ldo26_reg>;
+
+				/* XAPC_MCLK8: GPP15[0] */
+				reset-gpios = <&gpp15 0 GPIO_ACTIVE_HIGH>;
+
+				/* MCLK and TOF IRQ Control*/
+				pinctrl-names = "mclk_on", "mclk_off", "default";
+				pinctrl-0 = <&sensor_mclk8_fn>;
+				pinctrl-1 = <&sensor_mclk8_out>;
+				pinctrl-2 = <&ldaf_irq>;
+
+				/* XEINT_4: GPA5[4] */
+				irq-gpios = <&gpa5 4 GPIO_ACTIVE_LOW>;
+				irq-gpios-names = "tof-irq";
+				irq-gpios-events = <LWIS_PLATFORM_EVENT_ID_TOF_DATA_POLLING>;
+				/* IRQF_ONESHOT | IRQF_TRIGGER_FALLING */
+				irq-gpios-types = <0x2002>;
+
+				/* Power up sequence */
+				power-up-seqs =
+					"mclk_off",
+					"s2mpg15_ldo12",
+					"s2mpg15_ldo26",
+					"reset";
+				power-up-seq-types =
+					"pinctrl",
+					"regulator",
+					"regulator",
+					"gpio";
+				power-up-seq-delays-us =
+					<0
+					 0
+					 0
+					 1000>;
+
+				/* Power down sequence */
+				power-down-seqs =
+					"reset",
+					"s2mpg15_ldo26",
+					"s2mpg15_ldo12";
+				power-down-seq-types =
+					"gpio",
+					"regulator",
+					"regulator";
+				power-down-seq-delays-us =
+					<1000
+					 0
+					 0>;
+
+				i2c-lock-group-id = <0>;
 			};
 		};
 	};
