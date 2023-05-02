@@ -924,6 +924,62 @@
 				i2c-lock-group-id = <0>;
 			};
 
+			/* Actuator CORNERFOLK for IMENTET */
+			actuator1: actuator@1 {
+				compatible = "google,lwis-i2c-device";
+
+				/* Device node name */
+				node-name = "act-cornerfolk";
+
+				/* I2C */
+				i2c-bus = <&hsi2c_3>;
+				i2c-addr = <0x0C>;
+
+				/* Registers */
+				reg-addr-bitwidth = <8>;
+				reg-value-bitwidth = <8>;
+
+				/* GPIOs */
+				shared-enable-gpios = <&s2mpg15_gpio 4 GPIO_ACTIVE_HIGH>;
+
+				/* Power supplies */
+				s2mpg15_ldo12-supply = <&s_ldo12_reg>;
+				s2mpg15_ldo26-supply = <&s_ldo26_reg>;
+
+				/* Power up sequence */
+				power-up-seqs =
+					"shared-enable",
+					"s2mpg15_ldo26",
+					"s2mpg15_ldo12";
+				power-up-seq-types =
+					"gpio",
+					"regulator",
+					"regulator";
+				power-up-seq-delays-us =
+					<0
+					 0
+					 0>;
+
+				/* Power down sequence */
+				power-down-seqs =
+					"s2mpg15_ldo12",
+					"s2mpg15_ldo26",
+					"shared-enable";
+				power-down-seq-types =
+					"regulator",
+					"regulator",
+					"gpio";
+				power-down-seq-delays-us =
+					<0
+					 0
+					 0>;
+
+				/* Thread priority */
+				transaction-thread-priority = <99>;
+
+				i2c-lock-group-id = <2>;
+			};
+
 			/* OIS NESSIE for OKSOKO*/
 			ois0: ois@0 {
 				compatible = "google,lwis-i2c-device";
