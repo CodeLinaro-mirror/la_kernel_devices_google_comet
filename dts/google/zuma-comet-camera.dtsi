@@ -126,14 +126,6 @@
 	};
 };
 
-&pinctrl_12 {
-	apc_pwm_pins: apc_pwm_pins {
-		samsung,pins = "gpp24-2";
-		samsung,pin-function = <EXYNOS_PIN_FUNC_INPUT>;
-		samsung,pin-pud = <EXYNOS_PIN_PULL_DOWN>;
-	};
-};
-
 &pinctrl_2 {
 	ldaf_irq: ldaf-irq {
 		samsung,pins = "gpa5-4"; /* XEINT_4 */
@@ -151,7 +143,7 @@
 	samsung,reset-before-trans;
 
 	pinctrl-names = "default","on_i2c","off_i2c";
-	pinctrl-0 = <&hsi2c1_bus_in &apc_pwm_pins>; /* add for apc_pwm_pins */
+	pinctrl-0 = <&hsi2c1_bus_in>;
 	pinctrl-1 = <&hsi2c1_bus>;
 	pinctrl-2 = <&hsi2c1_bus_in>;
 };
@@ -182,6 +174,20 @@
 	pinctrl-0 = <&hsi2c3_bus_in>;
 	pinctrl-1 = <&hsi2c3_bus>;
 	pinctrl-2 = <&hsi2c3_bus_in>;
+};
+
+&hsi2c_4 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	gpios = <&gpp8 0 GPIO_ACTIVE_HIGH &gpp8 1 GPIO_ACTIVE_HIGH>;
+	status = "okay";
+	clock-frequency = <950000>;
+	samsung,reset-before-trans;
+
+	pinctrl-names = "default","on_i2c","off_i2c";
+	pinctrl-0 = <&hsi2c4_bus_in>;
+	pinctrl-1 = <&hsi2c4_bus>;
+	pinctrl-2 = <&hsi2c4_bus_in>;
 };
 
 &hsi2c_14 {
@@ -572,6 +578,111 @@
 
 				/* Thread priority */
 				transaction-thread-priority = <99>;
+			};
+
+			/* REAR TELE CAMERA DOKKAEBI */
+			sensor3: sensor@3 {
+				compatible = "google,lwis-i2c-device";
+
+				/* Device node name */
+				node-name = "sensor-dokkaebi-tele";
+
+				/* I2C */
+				i2c-bus = <&hsi2c_4>;
+				i2c-addr = <0x10>;
+
+				/* Registers */
+				reg-addr-bitwidth = <16>;
+				reg-value-bitwidth = <16>;
+
+				/* GPIOs */
+				reset-gpios = <&gpp6 2 GPIO_ACTIVE_HIGH>;
+				enable-gpios = <&s2mpg15_gpio 3 GPIO_ACTIVE_HIGH>;
+				shared-afois-reset-gpios = <&gpp24 2 GPIO_ACTIVE_HIGH>;
+
+				/* Power supplies */
+				s2mpg15_ldo12-supply = <&s_ldo12_reg>;
+				gpio2-supply = <&slg51002_gpio2>;
+				ldo2-supply = <&slg51002_ldo2>;
+				ldo7-supply = <&slg51002_ldo7>;
+
+				clocks =
+					<&clock CIS_CLK2>,
+					<&clock GATE_DFTMUX_CMU_CIS_CLK2>;
+				clock-names =
+					"CIS_CLK2",
+					"GATE_DFTMUX_CMU_CIS_CLK2";
+				clock-rates =
+					<24000000>,
+					<0>;
+
+				/* MCLK Control */
+				pinctrl-names = "mclk_on", "mclk_off";
+				pinctrl-0 = <&sensor_mclk3_fn>;
+				pinctrl-1 = <&sensor_mclk3_out>;
+
+				/* Power up sequence */
+				power-up-seqs =
+					"s2mpg15_ldo12",
+					"gpio2",
+					"ldo2",
+					"shared-afois-reset",
+					"enable",
+					"ldo7",
+					"reset",
+					"mclk_on";
+				power-up-seq-types =
+					"regulator",
+					"regulator",
+					"regulator",
+					"gpio",
+					"gpio",
+					"regulator",
+					"gpio",
+					"pinctrl";
+				power-up-seq-delays-us =
+					<1000
+					 1000
+					 2500
+					 1000
+					 1000
+					 1000
+					 1000
+					 10000>;
+
+				/* Power down sequence */
+				power-down-seqs =
+					"mclk_off",
+					"reset",
+					"ldo7",
+					"enable",
+					"shared-afois-reset",
+					"ldo2",
+					"gpio2",
+					"s2mpg15_ldo12";
+				power-down-seq-types =
+					"pinctrl",
+					"gpio",
+					"regulator",
+					"gpio",
+					"gpio",
+					"regulator",
+					"regulator",
+					"regulator";
+				power-down-seq-delays-us =
+					<1000
+					 1000
+					 1000
+					 1000
+					 2500
+					 1000
+					 1000
+					 1000>;
+
+				/* Thread priority */
+				transaction-thread-priority = <99>;
+
+				i2c-lock-group-id = <3>;
 			};
 
 			/* EEPROM NESSIE for OKSOKO*/
