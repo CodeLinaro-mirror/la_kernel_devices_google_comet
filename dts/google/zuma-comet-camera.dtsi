@@ -334,6 +334,7 @@
 
 				/* Power supplies */
 				s2mpg15_ldo12-supply = <&s_ldo12_reg>;
+				s2mpg15_ldo26-supply = <&s_ldo26_reg>;
 				gpio3-supply = <&slg51002_gpio3>;
 
 				clocks =
@@ -353,6 +354,7 @@
 
 				/* Power up sequence */
 				power-up-seqs =
+					"s2mpg15_ldo26",
 					"s2mpg15_ldo12",
 					"gpio3",
 					"reset",
@@ -360,10 +362,12 @@
 				power-up-seq-types =
 					"regulator",
 					"regulator",
+					"regulator",
 					"gpio",
 					"pinctrl";
 				power-up-seq-delays-us =
-					<1000
+					<0
+					 1000
 					 1000
 					 1000
 					 8000>;
@@ -373,16 +377,19 @@
 					"mclk_off",
 					"reset",
 					"gpio3",
-					"s2mpg15_ldo12";
+					"s2mpg15_ldo12",
+					"s2mpg15_ldo26";
 				power-down-seq-types =
 					"pinctrl",
 					"gpio",
+					"regulator",
 					"regulator",
 					"regulator";
 				power-down-seq-delays-us =
 					<1000
 					 1000
 					 1000
+					 0
 					 1000>;
 
 				/* Thread priority */
@@ -410,6 +417,7 @@
 
 				/* Power supplies */
 				s2mpg15_ldo12-supply = <&s_ldo12_reg>;
+				s2mpg15_ldo26-supply = <&s_ldo26_reg>;
 				gpio1-supply = <&slg51002_gpio1>;
 				ldo6-supply = <&slg51002_ldo6>;
 
@@ -431,6 +439,7 @@
 				/* Power up sequence */
 				power-up-seqs =
 					"shared-enable",
+					"s2mpg15_ldo26",
 					"s2mpg15_ldo12",
 					"gpio1",
 					"ldo6",
@@ -441,10 +450,12 @@
 					"regulator",
 					"regulator",
 					"regulator",
+					"regulator",
 					"gpio",
 					"pinctrl";
 				power-up-seq-delays-us =
 					<0
+					 0
 					 1000
 					 1000
 					 1000
@@ -458,10 +469,12 @@
 					"ldo6",
 					"gpio1",
 					"s2mpg15_ldo12",
+					"s2mpg15_ldo26",
 					"shared-enable";
 				power-down-seq-types =
 					"pinctrl",
 					"gpio",
+					"regulator",
 					"regulator",
 					"regulator",
 					"regulator",
@@ -471,6 +484,7 @@
 					 1000
 					 1000
 					 1000
+					 0
 					 0
 					 1000>;
 
@@ -498,6 +512,7 @@
 
 				/* Power supplies */
 				s2mpg15_ldo12-supply = <&s_ldo12_reg>;
+				s2mpg15_ldo26-supply = <&s_ldo26_reg>;
 				gpio4-supply = <&slg51002_gpio4>;
 
 				clocks =
@@ -517,6 +532,7 @@
 
 				/* Power up sequence */
 				power-up-seqs =
+					"s2mpg15_ldo26",
 					"s2mpg15_ldo12",
 					"gpio4",
 					"reset",
@@ -524,10 +540,12 @@
 				power-up-seq-types =
 					"regulator",
 					"regulator",
+					"regulator",
 					"gpio",
 					"pinctrl";
 				power-up-seq-delays-us =
-					<1000
+					<0
+					 1000
 					 1000
 					 1000
 					 8000>;
@@ -537,16 +555,19 @@
 					"mclk_off",
 					"reset",
 					"gpio4",
-					"s2mpg15_ldo12";
+					"s2mpg15_ldo12",
+					"s2mpg15_ldo26";
 				power-down-seq-types =
 					"pinctrl",
 					"gpio",
+					"regulator",
 					"regulator",
 					"regulator";
 				power-down-seq-delays-us =
 					<1000
 					 1000
 					 1000
+					 0
 					 1000>;
 
 				/* Thread priority */
@@ -566,33 +587,40 @@
 				reg-value-bitwidth = <32>;
 				/* Power supplies */
 				s2mpg15_ldo12-supply = <&s_ldo12_reg>;
+				s2mpg15_ldo26-supply = <&s_ldo26_reg>;
 				gpio2-supply = <&slg51002_gpio2>;
 				ldo4-supply = <&slg51002_ldo4>;
 				/* Power up sequence */
 				power-up-seqs =
+					"s2mpg15_ldo26",
 					"s2mpg15_ldo12",
 					"gpio2",
 					"ldo4";
 				power-up-seq-types =
 					"regulator",
 					"regulator",
+					"regulator",
 					"regulator";
 				power-up-seq-delays-us =
-					<1000
+					<0
+					 1000
 					 1000
 					 1000>;
 				/* Power down sequence */
 				power-down-seqs =
 					"ldo4",
 					"gpio2",
-					"s2mpg15_ldo12";
+					"s2mpg15_ldo12",
+					"s2mpg15_ldo26";
 				power-down-seq-types =
+					"regulator",
 					"regulator",
 					"regulator",
 					"regulator";
 				power-down-seq-delays-us =
 					<1000
 					 1000
+					 0
 					 1000>;
 
 				i2c-lock-group-id = <0>;
@@ -615,22 +643,29 @@
 
 				/* Power supplies */
 				s2mpg15_ldo12-supply = <&s_ldo12_reg>;
+				s2mpg15_ldo26-supply = <&s_ldo26_reg>;
 
 				/* Power up sequence */
 				power-up-seqs =
+					"s2mpg15_ldo26",
 					"s2mpg15_ldo12";
 				power-up-seq-types =
+					"regulator",
 					"regulator";
 				power-up-seq-delays-us =
-					<1000>;
+					<0
+					1000>;
 
 				/* Power down sequence */
 				power-down-seqs =
-					"s2mpg15_ldo12";
+					"s2mpg15_ldo12",
+					"s2mpg15_ldo26";
 				power-down-seq-types =
+					"regulator",
 					"regulator";
 				power-down-seq-delays-us =
-					<1000>;
+					<0
+					1000>;
 			};
 
 			/* EEPROM SMAUG for LESHEN-UW */
@@ -650,22 +685,29 @@
 
 				/* Power supplies */
 				s2mpg15_ldo12-supply = <&s_ldo12_reg>;
+				s2mpg15_ldo26-supply = <&s_ldo26_reg>;
 
 				/* Power up sequence */
 				power-up-seqs =
+					"s2mpg15_ldo26",
 					"s2mpg15_ldo12";
 				power-up-seq-types =
+					"regulator",
 					"regulator";
 				power-up-seq-delays-us =
-					<1000>;
+					<0
+					1000>;
 
 				/* Power down sequence */
 				power-down-seqs =
-					"s2mpg15_ldo12";
+					"s2mpg15_ldo12",
+					"s2mpg15_ldo26";
 				power-down-seq-types =
+					"regulator",
 					"regulator";
 				power-down-seq-delays-us =
-					<1000>;
+					<0
+					1000>;
 			};
 
 			/* EEPROM SMAUG for SVAROG OUTER */
@@ -685,22 +727,29 @@
 
 				/* Power supplies */
 				s2mpg15_ldo12-supply = <&s_ldo12_reg>;
+				s2mpg15_ldo26-supply = <&s_ldo26_reg>;
 
 				/* Power up sequence */
 				power-up-seqs =
+					"s2mpg15_ldo26",
 					"s2mpg15_ldo12";
 				power-up-seq-types =
+					"regulator",
 					"regulator";
 				power-up-seq-delays-us =
-					<1000>;
+					<0
+					1000>;
 
 				/* Power down sequence */
 				power-down-seqs =
-					"s2mpg15_ldo12";
+					"s2mpg15_ldo12",
+					"s2mpg15_ldo26";
 				power-down-seq-types =
+					"regulator",
 					"regulator";
 				power-down-seq-delays-us =
-					<1000>;
+					<0
+					1000>;
 			};
 
 			/* Actuator NESSIE for OKSOKO */
@@ -720,20 +769,24 @@
 
 				/* Power supplies */
 				s2mpg15_ldo12-supply = <&s_ldo12_reg>;
+				s2mpg15_ldo26-supply = <&s_ldo26_reg>;
 				gpio2-supply = <&slg51002_gpio2>;
 				ldo4-supply = <&slg51002_ldo4>;
 
 				/* Power up sequence */
 				power-up-seqs =
+					"s2mpg15_ldo26",
 					"s2mpg15_ldo12",
 					"gpio2",
 					"ldo4";
 				power-up-seq-types =
 					"regulator",
 					"regulator",
+					"regulator",
 					"regulator";
 				power-up-seq-delays-us =
-					<1000
+					<0
+					 1000
 					 1000
 					 1000>;
 
@@ -741,14 +794,17 @@
 				power-down-seqs =
 					"ldo4",
 					"gpio2",
-					"s2mpg15_ldo12";
+					"s2mpg15_ldo12",
+					"s2mpg15_ldo26";
 				power-down-seq-types =
+					"regulator",
 					"regulator",
 					"regulator",
 					"regulator";
 				power-down-seq-delays-us =
 					<1000
 					 1000
+					 0
 					 1000>;
 
 				/* Thread priority */
@@ -774,20 +830,24 @@
 
 				/* Power supplies */
 				s2mpg15_ldo12-supply = <&s_ldo12_reg>;
+				s2mpg15_ldo26-supply = <&s_ldo26_reg>;
 				gpio2-supply = <&slg51002_gpio2>;
 				ldo4-supply = <&slg51002_ldo4>;
 
 				/* Power up sequence */
 				power-up-seqs =
+					"s2mpg15_ldo26",
 					"s2mpg15_ldo12",
 					"gpio2",
 					"ldo4";
 				power-up-seq-types =
 					"regulator",
 					"regulator",
+					"regulator",
 					"regulator";
 				power-up-seq-delays-us =
-					<1000
+					<0
+					 1000
 					 1000
 					 1000>;
 
@@ -795,14 +855,17 @@
 				power-down-seqs =
 					"ldo4",
 					"gpio2",
-					"s2mpg15_ldo12";
+					"s2mpg15_ldo12",
+					"s2mpg15_ldo26";
 				power-down-seq-types =
+					"regulator",
 					"regulator",
 					"regulator",
 					"regulator";
 				power-down-seq-delays-us =
 					<1000
 					 1000
+					 0
 					 1000>;
 
 				/* Thread priority */
