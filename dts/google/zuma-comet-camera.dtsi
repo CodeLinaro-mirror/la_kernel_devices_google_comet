@@ -818,7 +818,7 @@
 				node-name = "flash-lm3644";
 
 				/* I2C */
-				i2c-bus = <&hsi2c_14>;
+				i2c-bus = <&hsi2c_0>;
 				i2c-addr = <0x63>;
 
 				/* Registers */
