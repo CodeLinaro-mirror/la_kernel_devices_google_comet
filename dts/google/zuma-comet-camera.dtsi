@@ -602,6 +602,7 @@
 
 				/* Power supplies */
 				s2mpg15_ldo12-supply = <&s_ldo12_reg>;
+				s2mpg15_ldo26-supply = <&s_ldo26_reg>;
 				gpio2-supply = <&slg51002_gpio2>;
 				ldo2-supply = <&slg51002_ldo2>;
 				ldo7-supply = <&slg51002_ldo7>;
@@ -623,6 +624,7 @@
 
 				/* Power up sequence */
 				power-up-seqs =
+					"s2mpg15_ldo26",
 					"s2mpg15_ldo12",
 					"gpio2",
 					"ldo2",
@@ -635,13 +637,15 @@
 					"regulator",
 					"regulator",
 					"regulator",
+					"regulator",
 					"gpio",
 					"gpio",
 					"regulator",
 					"gpio",
 					"pinctrl";
 				power-up-seq-delays-us =
-					<1000
+					<0
+					 1000
 					 1000
 					 2500
 					 1000
@@ -659,13 +663,15 @@
 					"shared-afois-reset",
 					"ldo2",
 					"gpio2",
-					"s2mpg15_ldo12";
+					"s2mpg15_ldo12",
+					"s2mpg15_ldo26";
 				power-down-seq-types =
 					"pinctrl",
 					"gpio",
 					"regulator",
 					"gpio",
 					"gpio",
+					"regulator",
 					"regulator",
 					"regulator",
 					"regulator";
@@ -677,6 +683,7 @@
 					 2500
 					 1000
 					 1000
+					 0
 					 1000>;
 
 				/* Thread priority */
@@ -863,6 +870,76 @@
 					1000>;
 			};
 
+			/* EEPROM JOTNAR for DOKKAEBI */
+			eeprom3: eeprom@3 {
+				compatible = "google,lwis-i2c-device";
+
+				/* Device node name */
+				node-name = "eeprom-jotnar";
+
+				/* I2C */
+				i2c-bus = <&hsi2c_4>;
+				i2c-addr = <0x34>;
+
+				/* Registers */
+				reg-addr-bitwidth = <16>;
+				reg-value-bitwidth = <8>;
+
+				/* GPIOs */
+				shared-afois-reset-gpios = <&gpp24 2 GPIO_ACTIVE_HIGH>;
+
+				/* Power supplies */
+				s2mpg15_ldo12-supply = <&s_ldo12_reg>;
+				s2mpg15_ldo26-supply = <&s_ldo26_reg>;
+				gpio2-supply = <&slg51002_gpio2>;
+				ldo2-supply = <&slg51002_ldo2>;
+
+				/* Power up sequence */
+				power-up-seqs =
+					"s2mpg15_ldo26",
+					"s2mpg15_ldo12",
+					"gpio2",
+					"ldo2",
+					"shared-afois-reset";
+				power-up-seq-types =
+					"regulator",
+					"regulator",
+					"regulator",
+					"regulator",
+					"gpio";
+				power-up-seq-delays-us =
+					<0
+					 1000
+					 1000
+					 2500
+					 1000>;
+
+				/* Power down sequence */
+				power-down-seqs =
+					"shared-afois-reset",
+					"ldo2",
+					"gpio2",
+					"s2mpg15_ldo12",
+					"s2mpg15_ldo26";
+				power-down-seq-types =
+					"gpio",
+					"regulator",
+					"regulator",
+					"regulator",
+					"regulator";
+				power-down-seq-delays-us =
+					<2500
+					 1000
+					 1000
+					 0
+					 1000>;
+
+				/* Thread priority */
+				transaction-thread-priority = <99>;
+
+				i2c-lock-group-id = <3>;
+			};
+
 			/* Actuator NESSIE for OKSOKO */
 			actuator0: actuator@0 {
 				compatible = "google,lwis-i2c-device";
@@ -980,6 +1057,76 @@
 				i2c-lock-group-id = <2>;
 			};
 
+			/* Actuator JOTNAR for DOKKAEBI */
+			actuator2: actuator@2 {
+				compatible = "google,lwis-i2c-device";
+
+				/* Device node name */
+				node-name = "act-jotnar";
+
+				/* I2C */
+				i2c-bus = <&hsi2c_4>;
+				i2c-addr = <0x34>;
+
+				/* Registers */
+				reg-addr-bitwidth = <16>;
+				reg-value-bitwidth = <8>;
+
+				/* GPIOs */
+				shared-afois-reset-gpios = <&gpp24 2 GPIO_ACTIVE_HIGH>;
+
+				/* Power supplies */
+				s2mpg15_ldo12-supply = <&s_ldo12_reg>;
+				s2mpg15_ldo26-supply = <&s_ldo26_reg>;
+				gpio2-supply = <&slg51002_gpio2>;
+				ldo2-supply = <&slg51002_ldo2>;
+
+				/* Power up sequence */
+				power-up-seqs =
+					"s2mpg15_ldo26",
+					"s2mpg15_ldo12",
+					"gpio2",
+					"ldo2",
+					"shared-afois-reset";
+				power-up-seq-types =
+					"regulator",
+					"regulator",
+					"regulator",
+					"regulator",
+					"gpio";
+				power-up-seq-delays-us =
+					<0
+					 1000
+					 1000
+					 2500
+					 1000>;
+
+				/* Power down sequence */
+				power-down-seqs =
+					"shared-afois-reset",
+					"ldo2",
+					"gpio2",
+					"s2mpg15_ldo12",
+					"s2mpg15_ldo26";
+				power-down-seq-types =
+					"gpio",
+					"regulator",
+					"regulator",
+					"regulator",
+					"regulator";
+				power-down-seq-delays-us =
+					<2500
+					 1000
+					 1000
+					 0
+					 1000>;
+
+				/* Thread priority */
+				transaction-thread-priority = <99>;
+
+				i2c-lock-group-id = <3>;
+			};
+
 			/* OIS NESSIE for OKSOKO*/
 			ois0: ois@0 {
 				compatible = "google,lwis-i2c-device";
@@ -1039,6 +1186,76 @@
 				periodic-io-thread-priority = <99>;
 
 				i2c-lock-group-id = <0>;
+			};
+
+			/* Ois JOTNAR for DOKKAEBI */
+			ois1: ois@1 {
+				compatible = "google,lwis-i2c-device";
+
+				/* Device node name */
+				node-name = "ois-jotnar";
+
+				/* I2C */
+				i2c-bus = <&hsi2c_4>;
+				i2c-addr = <0x34>;
+
+				/* Registers */
+				reg-addr-bitwidth = <16>;
+				reg-value-bitwidth = <8>;
+
+				/* GPIOs */
+				shared-afois-reset-gpios = <&gpp24 2 GPIO_ACTIVE_HIGH>;
+
+				/* Power supplies */
+				s2mpg15_ldo12-supply = <&s_ldo12_reg>;
+				s2mpg15_ldo26-supply = <&s_ldo26_reg>;
+				gpio2-supply = <&slg51002_gpio2>;
+				ldo2-supply = <&slg51002_ldo2>;
+
+				/* Power up sequence */
+				power-up-seqs =
+					"s2mpg15_ldo26",
+					"s2mpg15_ldo12",
+					"gpio2",
+					"ldo2",
+					"shared-afois-reset";
+				power-up-seq-types =
+					"regulator",
+					"regulator",
+					"regulator",
+					"regulator",
+					"gpio";
+				power-up-seq-delays-us =
+					<0
+					 1000
+					 1000
+					 2500
+					 1000>;
+
+				/* Power down sequence */
+				power-down-seqs =
+					"shared-afois-reset",
+					"ldo2",
+					"gpio2",
+					"s2mpg15_ldo12",
+					"s2mpg15_ldo26";
+				power-down-seq-types =
+					"gpio",
+					"regulator",
+					"regulator",
+					"regulator",
+					"regulator";
+				power-down-seq-delays-us =
+					<2500
+					 1000
+					 1000
+					 0
+					 1000>;
+
+				/* Thread priority */
+				transaction-thread-priority = <99>;
+
+				i2c-lock-group-id = <3>;
 			};
 
 			flash0: flash@0 {
