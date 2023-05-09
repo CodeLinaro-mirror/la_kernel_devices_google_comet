@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: GPL-2.0
 
 comet_overlays := \
-	zuma-comet-dev1.dtbo
+	zuma-comet-dev1.dtbo \
+	zuma-comet-proto1.dtbo \
+	zuma-comet-proto1_1.dtbo \
+	zuma-comet-proto1_1-wingboard.dtbo \
 
 # DPM overlays
 comet_overlays += \
