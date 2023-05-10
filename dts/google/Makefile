@@ -2,9 +2,11 @@
 
 comet_overlays := \
 	zuma-comet-dev1.dtbo \
-	zuma-comet-proto1.dtbo \
-	zuma-comet-proto1_1.dtbo \
-	zuma-comet-proto1_1-wingboard.dtbo \
+	zuma-comet-proto1-lassen-gnss.dtbo \
+	zuma-comet-proto1-broadcom-gnss.dtbo \
+	zuma-comet-proto1_1-lassen-gnss.dtbo \
+	zuma-comet-proto1_1-broadcom-gnss.dtbo \
+	zuma-comet-proto1_1-lassen-gnss-wingboard.dtbo \
 
 # DPM overlays
 comet_overlays += \
