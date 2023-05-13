@@ -89,3 +89,11 @@
 		reset-gpios = <&gpa6 0 GPIO_ACTIVE_HIGH>;
 	};
 };
+
+&drmdp {
+	status = "okay";
+};
+
+&drmdecon2 {
+	status = "okay";
+};
