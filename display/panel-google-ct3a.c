@@ -109,7 +109,7 @@ static void ct3a_change_frequency(struct exynos_panel *ctx,
 
 	/* Change to 60 Hz */
 	EXYNOS_DCS_BUF_ADD_SET(ctx, test_key_enable);
-	EXYNOS_DCS_BUF_ADD(ctx, 0xF2, 0x01);
+	EXYNOS_DCS_BUF_ADD(ctx, 0xBD, 0xE1);
 	EXYNOS_DCS_BUF_ADD(ctx, 0x60, 0x01);
 	EXYNOS_DCS_BUF_ADD_SET(ctx, ltps_update);
 	EXYNOS_DCS_BUF_ADD_SET_AND_FLUSH(ctx, test_key_disable);
@@ -222,6 +222,13 @@ static int ct3a_enable(struct drm_panel *panel)
 
 	/* dimming and HBM */
 	ct3a_update_wrctrld(ctx);
+
+	/* early exit off */
+	EXYNOS_DCS_BUF_ADD_SET(ctx, test_key_enable);
+	EXYNOS_DCS_BUF_ADD(ctx, 0xB0, 0x00, 0x01, 0xBD);
+	EXYNOS_DCS_BUF_ADD(ctx, 0xBD, 0x81);
+	EXYNOS_DCS_BUF_ADD_SET(ctx, ltps_update);
+	EXYNOS_DCS_BUF_ADD_SET_AND_FLUSH(ctx, test_key_disable);
 
 	/* frequency */
 	ct3a_change_frequency(ctx, drm_mode_vrefresh(mode));
