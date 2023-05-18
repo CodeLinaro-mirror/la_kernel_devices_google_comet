@@ -16,7 +16,7 @@
 	fragment@boardbase {
 		target-path = "/";
 		__overlay__ {
-			model = "ZUMA COMET PROTO 1.1 Lassen GNSS board based on ZUMA";
+			model = "ZUMA COMET PROTO 1.1 Samsung GNSS board based on ZUMA";
 			compatible = "google,ZUMA COMET", "google,ZUMA";
 		};
 	};

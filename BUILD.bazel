@@ -102,11 +102,11 @@ _SOC_REVS = [
 _COMET_DTBOS = [
     # Sync with build.config.comet
     "google/zuma-comet-dev1.dtbo",
-    "google/zuma-comet-proto1-lassen-gnss.dtbo",
+    "google/zuma-comet-proto1-samsung-gnss.dtbo",
     "google/zuma-comet-proto1-broadcom-gnss.dtbo",
-    "google/zuma-comet-proto1_1-lassen-gnss.dtbo",
+    "google/zuma-comet-proto1_1-samsung-gnss.dtbo",
     "google/zuma-comet-proto1_1-broadcom-gnss.dtbo",
-    "google/zuma-comet-proto1_1-lassen-gnss-wingboard.dtbo",
+    "google/zuma-comet-proto1_1-samsung-gnss-wingboard.dtbo",
     "google-dts-base/zuma-dpm-eng.dtbo",
     "google-dts-base/zuma-dpm-user.dtbo",
     "google-dts-base/zuma-dpm-userdebug.dtbo",
