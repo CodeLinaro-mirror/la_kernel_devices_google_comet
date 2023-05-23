@@ -2,7 +2,7 @@
 /*
  * Battery device tree entries specific to comet
  *
- * Copyright 2022 Google LLC
+ * Copyright 2023 Google LLC
  *
  */
 
@@ -17,18 +17,18 @@
 				status = "okay";
 				compatible = "google,battery";
 				google,fg-psy-name = "dualbatt";
-				google,chg-battery-capacity = <4485>;
+				google,chg-battery-capacity = <4421>;
 
 				/* charge table */
 				google,chg-temp-limits = <0 100 200 420 460 480 550>;
-				google,chg-cv-limits = <4200000 4300000 4350000 4450000>;
+				google,chg-cv-limits = <4100000 4200000 4250000 4300000 4480000>;
 				google,chg-cc-limits = <
-					 30   10    0   0
-					 50   30   30  30
-					100   70   70  50
-					 80   50   50  50
-					 50   50    0   0
-					 30    0    0   0
+					 30  30  10  10   0
+					 50  50  30  30  30
+					100 100 100  70  50
+					 80  80  50  50  50
+					 50  50  50   0   0
+					 30   0   0   0   0
 				>;
 
 				google,ttf-temp-idx= <2>;
@@ -76,7 +76,7 @@
 				google,vfloat-offset-max-idx = <1>;
 				google,cc-balance-ratio = <80>; /* 80% */
 				google,psy-type-unknown;
-				google,chg-base-battery-capacity = <1460>;
+				google,chg-base-battery-capacity = <1154>;
 				google,chg-sec-battery-capacity = <3267>;
 
 				google,chg-pack-cc-limits = <
@@ -91,9 +91,9 @@
 
 			google_bms {
 				nvmem = <&pack_bee>;
-				nvmem-names = "6-00500";
+				nvmem-names = "7-00500";
 				/* pack eeprom is available only with P20+ batteries */
-				google,bee-name = "6-00500";
+				google,bee-name = "7-00500";
 			};
 
 		};
