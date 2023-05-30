@@ -111,7 +111,13 @@ static void ct3a_change_frequency(struct exynos_panel *ctx,
 
 	EXYNOS_DCS_BUF_ADD_SET(ctx, test_key_enable);
 	EXYNOS_DCS_BUF_ADD(ctx, 0xBD, 0xE1);
-	if (vrefresh == 60) {
+	if (vrefresh == 1) {
+		val = 0x06;
+	} else if (vrefresh == 10) {
+		val = 0x05;
+	} else if (vrefresh == 30) {
+		val = 0x02;
+	} else if (vrefresh == 60) {
 		val = 0x01;
 	} else if (vrefresh == 120) {
 		val = 0x00;
@@ -270,6 +276,83 @@ static const u16 VFP = 6, VSA = 4, VBP = 14;
 }
 
 static const struct exynos_panel_mode ct3a_modes[] = {
+#ifdef PANEL_FACTORY_BUILD
+	{
+		.mode = {
+			.name = "2152x2076x1",
+			.clock = 4830,
+			.hdisplay = HDISPLAY,
+			.hsync_start = HDISPLAY + HFP,
+			.hsync_end = HDISPLAY + HFP + HSA,
+			.htotal = HDISPLAY + HFP + HSA + HBP,
+			.vdisplay = VDISPLAY,
+			.vsync_start = VDISPLAY + VFP,
+			.vsync_end = VDISPLAY + VFP + VSA,
+			.vtotal = VDISPLAY + VFP + VSA + VBP,
+			.flags = 0,
+			.width_mm = WIDTH_MM,
+			.height_mm = HEIGHT_MM,
+		},
+		.exynos_mode = {
+			.mode_flags = MIPI_DSI_CLOCK_NON_CONTINUOUS,
+			.vblank_usec = 120,
+			.bpc = 8,
+			.dsc = CT3A_DSC,
+			.underrun_param = &underrun_param,
+		},
+		.idle_mode = IDLE_MODE_UNSUPPORTED,
+	},
+	{
+		.mode = {
+			.name = "2152x2076x10",
+			.clock = 48300,
+			.hdisplay = HDISPLAY,
+			.hsync_start = HDISPLAY + HFP,
+			.hsync_end = HDISPLAY + HFP + HSA,
+			.htotal = HDISPLAY + HFP + HSA + HBP,
+			.vdisplay = VDISPLAY,
+			.vsync_start = VDISPLAY + VFP,
+			.vsync_end = VDISPLAY + VFP + VSA,
+			.vtotal = VDISPLAY + VFP + VSA + VBP,
+			.flags = 0,
+			.width_mm = WIDTH_MM,
+			.height_mm = HEIGHT_MM,
+		},
+		.exynos_mode = {
+			.mode_flags = MIPI_DSI_CLOCK_NON_CONTINUOUS,
+			.vblank_usec = 120,
+			.bpc = 8,
+			.dsc = CT3A_DSC,
+			.underrun_param = &underrun_param,
+		},
+		.idle_mode = IDLE_MODE_UNSUPPORTED,
+	},
+	{
+		.mode = {
+			.name = "2152x2076x30",
+			.clock = 144900,
+			.hdisplay = HDISPLAY,
+			.hsync_start = HDISPLAY + HFP,
+			.hsync_end = HDISPLAY + HFP + HSA,
+			.htotal = HDISPLAY + HFP + HSA + HBP,
+			.vdisplay = VDISPLAY,
+			.vsync_start = VDISPLAY + VFP,
+			.vsync_end = VDISPLAY + VFP + VSA,
+			.vtotal = VDISPLAY + VFP + VSA + VBP,
+			.flags = 0,
+			.width_mm = WIDTH_MM,
+			.height_mm = HEIGHT_MM,
+		},
+		.exynos_mode = {
+			.mode_flags = MIPI_DSI_CLOCK_NON_CONTINUOUS,
+			.vblank_usec = 120,
+			.bpc = 8,
+			.dsc = CT3A_DSC,
+			.underrun_param = &underrun_param,
+		},
+		.idle_mode = IDLE_MODE_UNSUPPORTED,
+	},
+#endif
 	{
 		.mode = {
 			.name = "2152x2076x60",
