@@ -1023,33 +1023,43 @@
 				s2mpg15_ldo12-supply = <&s_ldo12_reg>;
 				s2mpg15_ldo26-supply = <&s_ldo26_reg>;
 
+				/* Enable CAM_BB_EN */
+				/* TODO(b/287180769#comment9): to remove in proto */
+				gpio1-supply = <&slg51002_gpio1>;
+
 				/* Power up sequence */
 				power-up-seqs =
 					"shared-enable",
 					"s2mpg15_ldo26",
-					"s2mpg15_ldo12";
+					"s2mpg15_ldo12",
+					"gpio1";
 				power-up-seq-types =
 					"gpio",
+					"regulator",
 					"regulator",
 					"regulator";
 				power-up-seq-delays-us =
 					<0
 					 0
-					 0>;
+					 1000
+					 1000>;
 
 				/* Power down sequence */
 				power-down-seqs =
+					"gpio1",
 					"s2mpg15_ldo12",
 					"s2mpg15_ldo26",
 					"shared-enable";
 				power-down-seq-types =
 					"regulator",
 					"regulator",
+					"regulator",
 					"gpio";
 				power-down-seq-delays-us =
-					<0
+					<1000
 					 0
-					 0>;
+					 0
+					 1000>;
 
 				/* Thread priority */
 				transaction-thread-priority = <99>;
